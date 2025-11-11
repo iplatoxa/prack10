@@ -1,0 +1,22 @@
+/* Фиксированная кнопка */
+.fixed-bottom {
+    z-index: 1000; /* Чтобы кнопка была поверх других элементов */
+}
+
+/* Анимация кнопки */
+.btn-outline-info:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+/* Анимация кнопки */
+.btn-outline-info:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+/* Размер диаграммы */
+#chart {
+    max-height: 60vh;
+}
+

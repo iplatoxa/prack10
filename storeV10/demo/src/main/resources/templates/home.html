@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <title>Главная</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #ffffff; /* белый фон */
+      color: #333333; /* тёмно-серый текст */
+    }
+
+    /* Навигация */
+    .navbar {
+      background-color: #ff6f00; /* насыщенный оранжевый фон */
+    }
+    .navbar .navbar-brand {
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 1.3rem;
+    }
+    .navbar .navbar-brand:hover,
+    .navbar .navbar-brand:focus {
+      color: #ffe0b2; /* светло-оранжевый при наведении */
+      text-decoration: none;
+    }
+    .navbar-dark .navbar-nav .nav-link {
+      color: #fff3e0; /* светло-оранжевый текст */
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    .navbar-dark .navbar-nav .nav-link:hover,
+    .navbar-dark .navbar-nav .nav-link:focus {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Кнопки */
+    .btn-primary {
+      background-color: #ff6f00;
+      border: none;
+      font-weight: 700;
+      transition: background-color 0.3s;
+    }
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background-color: #e65a00;
+    }
+
+    .btn-outline-info {
+      color: #ff6f00;
+      border-color: #ff6f00;
+      font-weight: 600;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .btn-outline-info:hover,
+    .btn-outline-info:focus {
+      background-color: #ff6f00;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* Карточки товаров */
+    .card {
+      border: 1px solid #ffb74d; /* светло-оранжевая рамка */
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(255, 111, 0, 0.15);
+      transition: box-shadow 0.3s;
+    }
+    .card:hover {
+      box-shadow: 0 4px 20px rgba(255, 111, 0, 0.35);
+    }
+    .card h5 {
+      color: #ff6f00;
+      font-weight: 700;
+    }
+    .card p {
+      color: #555555;
+      font-weight: 600;
+    }
+    .card .btn-info {
+      background-color: #ff6f00;
+      border: none;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+    .card .btn-info:hover,
+    .card .btn-info:focus {
+      background-color: #e65a00;
+    }
+
+    /* Модальное окно */
+    .modal-content {      border-radius: 12px;
+      border: 2px solid #ff6f00;
+      box-shadow: 0 0 15px rgba(255, 111, 0, 0.4);
+    }
+    .modal-header {
+      background-color: #ff6f00;
+      color: white;
+      font-weight: 700;
+      border-bottom: none;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+    .btn-close {
+      filter: invert(1); /* белый крестик */
+    }
+
+    /* Селект и форма */
+    .form-select:focus {
+      border-color: #ff6f00;
+      box-shadow: 0 0 0 0.25rem rgba(255,111,0,0.25);
+    }
+    .form-control:focus {
+      border-color: #ff6f00;
+      box-shadow: 0 0 0 0.25rem rgba(255,111,0,0.25);
+    }
+
+    /* Кнопка "Об авторе" */
+    .fixed-bottom .btn-outline-info {
+      color: #ff6f00;
+      border-color: #ff6f00;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(255,111,0,0.3);
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .fixed-bottom .btn-outline-info:hover,
+    .fixed-bottom .btn-outline-info:focus {
+      background-color: #ff6f00;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(255,111,0,0.6);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Навигационная панель -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" th:href="@{/}">Магазин электротехники "Умный DOOM"</a>
+
+    <!-- Правая часть меню -->
+    <div class="navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <!-- Кнопка "Управление товарами" (только для ADMIN и 'MANAGER') -->
+        <li class="nav-item" sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
+          <a class="nav-link" th:href="@{/admin/products}">Управление товарами</a>
+        </li>
+
+        <!-- Кнопки входа/регистрации/выхода -->
+        <li class="nav-item" sec:authorize="!isAuthenticated()">
+          <a class="nav-link" th:href="@{/login}">Войти</a>
+        </li>
+        <li class="nav-item" sec:authorize="!isAuthenticated()">
+          <a class="nav-link" th:href="@{/register}">Регистрация</a>
+        </li>
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn btn-link nav-link">Выйти</button>
+          </form>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h1>Добро пожаловать!</h1>
+
+  <!-- Форма поиска -->
+  <div class="mb-4">
+    <form th:action="@{/}" method="get">
+      <div class="input-group">
+        <input
+                type="text"
+                name="searchQuery"
+                class="form-control"
+                placeholder="Поиск по названию..."
+                th:value="${param.searchQuery}"
+        >
+        <button type="submit" class="btn btn-primary">Найти</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Фильтр по категориям -->
+  <div class="mb-4">
+    <form th:action="@{/}" method="get">
+    </form>
+  </div>
+
+  <!-- Кнопка для открытия модального окна -->
+  <button type="button"
+          class="btn btn-outline-info mb-3"
+          data-bs-toggle="modal"
+          data-bs-target="#statsModal">
+    <i class="bi bi-pie-chart"></i> Показать статистику
+  </button>
+
+  <!-- Фильтр по категориям -->
+  <div class="mb-4">
+    <form th:action="@{/}" method="get">
+      <select name="categoryId" class="form-select">
+        <option value="">Все категории</option>
+        <option th:each="category : ${categories}"
+                th:value="${category.id}"
+                th:text="${category.name}"></option>
+      </select>
+      <button type="submit" class="btn btn-primary mt-2">Фильтровать</button>
+    </form>
+  </div>
+
+  <!-- Список товаров -->
+  <div class="row">
+    <div class="col-md-4 mb-4" th:each="product : ${products}">
+      <div class="card">
+        <img
+                th:src="${product.imageUrl}"
+                class="card-img-top"
+                alt="Изображение товара"
+                style="height: 200px; object-fit: cover;"
+        >
+        <div class="card-body">
+          <h5 th:text="${product.name}"></h5>
+          <p th:text="${'Цена: ' + product.price + ' ₽'}"></p>
+          <a th:href="@{/product/{id}(id=${product.id})}" class="btn btn-info">Подробнее</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно с диаграммой -->
+<div class="modal fade" id="statsModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Статистика по категориям</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <canvas id="chart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Подключение Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script th:inline="javascript">
+  // Инициализация диаграммы при открытии модального окна
+  document.getElementById('statsModal').addEventListener('shown.bs.modal', function() {
+      const ctx = document.getElementById('chart').getContext('2d');
+
+      // Данные из Thymeleaf
+      const stats = [[${categoryStats}]];
+      const labels = stats.map(s => s.name);
+      const data = stats.map(s => s.count);
+
+      // Цвета для сегментов (оставил оригинальные, можно потом заменить)
+      const colors = [
+          '#4e73df', '#1cc88a', '#36b9cc', '#f6c23e',
+          '#e74a3b', '#858796', '#5a5c69', '#3a3b45'
+      ];
+
+      new Chart(ctx, {
+          type: 'pie',
+          data: {
+              labels: labels,
+              datasets: [{
+                  data: data,
+                  backgroundColor: colors,
+                  borderWidth: 1
+              }]
+          },
+          options: {
+              responsive: true,
+              plugins: {
+                  legend: {
+                      position: 'right',
+                      labels: {
+                          boxWidth: 15,
+                          padding: 20
+                      }
+                  }
+              }
+          }
+      });
+  });
+</script>
+
+<!-- Подключение Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Кнопка "Об авторе" -->
+<div class="fixed-bottom text-end pe-3 pb-3">
+  <a href="/about" class="btn btn-outline-info rounded-pill shadow">
+    <i class="bi bi-person-circle me-2"></i>Об авторе
+  </a>
+</div>
+
+</body>
+</html>

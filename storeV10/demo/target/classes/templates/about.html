@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Об авторе</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    body {
+      background-color: #ffffff; /* основной белый фон */
+      color: #333333; /* тёмно-серый цвет текста */
+    }
+    /* Карточка */
+    .card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(255, 111, 0, 0.25); /* лёгкая оранжевая тень */
+    }
+    /* Заголовок карточки */
+    .card-header {
+      background-color: #ff6f00; /* насыщенный оранжевый */
+      color: #ffffff;
+      font-weight: 700;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+    /* Списки */
+    .list-group-item {
+      border: none;
+      border-bottom: 1px solid #ffe0b2; /* светло-оранжевая разделительная линия */
+      font-weight: 600;
+      color: #555555;
+    }
+    .list-group-item:last-child {
+      border-bottom: none;
+    }
+    /* Ссылки */
+    a.text-decoration-none {
+      color: #ff6f00;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    a.text-decoration-none:hover,
+    a.text-decoration-none:focus {
+      color: #e65a00;
+      text-decoration: underline;
+    }
+    /* Изображение автора */
+    .img-fluid.rounded-circle {
+      border: 4px solid #ff6f00;
+      padding: 2px;
+      max-width: 250px;
+    }
+  </style>
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header">
+      <h3 class="mb-0"><i class="bi bi-file-person"></i> Информация об авторе</h3>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-4 text-center">
+          <img src="uploads/риля.jpg"
+               class="img-fluid rounded-circle mb-3"
+               alt="Фото автора">
+        </div>
+        <div class="col-md-8">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <strong>ФИО:</strong> <span data-field="fullName">Петроченко Платон Антонович</span>
+            </li>
+            <li class="list-group-item">
+              <strong>Учебное заведение:</strong> <span data-field="university">Финансовый университет при правительстве РФ</span>
+            </li>
+            <li class="list-group-item">
+              <strong>Группа:</strong> <span data-field="group">ТРПО23-4</span>
+            </li>
+            <li class="list-group-item">
+              <strong>Контакты:</strong>
+              <a data-field="email" class="text-decoration-none">237504@edu.fa.ru</a>,
+              <a data-field="telegram" class="text-decoration-none" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </li>
+            <li class="list-group-item">
+              <strong>Технологии проекта:</strong> <span data-field="technologies">Java 21, Spring Boot 3, PostgreSQL, Thymeleaf, Bootstrap 5, Flyway</span>
+            </li>
+            <li class="list-group-item">
+              <strong>Даты работы над проектом:</strong> <span data-field="dates">20.03.2025 - 25.05.2025</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      fetch('/api/author')
+          .then(response => {
+              if (!response.ok) throw new Error('Ошибка сети');
+              return response.json();
+          })
+          .then(data => {
+              document.querySelector('[data-field="fullName"]').textContent = data.fullName;
+              document.querySelector('[data-field="university"]').textContent = data.university;
+              document.querySelector('[data-field="group"]').textContent = data.group;
+              const emailLink = document.querySelector('[data-field="email"]');
+              emailLink.href = 'mailto:' + data.email;
+              emailLink.textContent = data.email;
+              const telegramLink = document.querySelector('[data-field="telegram"]');
+              telegramLink.href = data.telegram;
+              telegramLink.textContent = data.telegram.replace(/^https?:\/\//, '');
+          })
+          .catch(error => {
+              console.error('Ошибка:', error);
+              document.querySelectorAll('[data-field]').forEach(el => {
+                  el.textContent = 'Не удалось загрузить данные';
+              });
+          });
+  });
+</script>
+</body>
+</html>
